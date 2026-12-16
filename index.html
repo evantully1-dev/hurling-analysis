@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hurling Analysis v0152</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hurling Analysis v0160</title><style>
 *{box-sizing:border-box}body{margin:0;background:#111827;color:#e5e7eb;font:15px system-ui}header,main{padding:16px;max-width:1500px;margin:auto}h1{margin:0 0 12px}button,input,select{font:inherit;border:1px solid #475569;border-radius:6px;padding:9px;background:#243247;color:white}button{cursor:pointer}button:hover{background:#405575}button:disabled{opacity:.5}input{min-width:0}section{background:#1b2637;padding:14px;border-radius:10px;margin-bottom:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.layout{display:grid;grid-template-columns:1fr 340px;gap:12px}.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}.team button{width:100%;margin:3px 0}.team h3{overflow-wrap:anywhere}.video{aspect-ratio:16/9;background:#080b10}.video iframe{width:100%;height:100%}#pitch{width:100%;cursor:crosshair;touch-action:manipulation}dialog{background:#1b2637;color:white;border:1px solid #64748b;border-radius:12px;width:min(720px,95vw)}dialog::backdrop{background:#0009}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #475569}small{color:#aab8ca}#status{color:#fbbf24} .scroll{overflow:auto} @media(max-width:850px){.layout{grid-template-columns:1fr}}
 .scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.scoreteam{background:#101827;border:1px solid #475569;border-radius:8px;padding:10px;text-align:center;overflow-wrap:anywhere}.scoreteam strong{display:block;font-size:26px;font-variant-numeric:tabular-nums}.scoreteam small{display:block}
 header{padding-bottom:0}main{padding-top:8px}.layout{grid-template-columns:minmax(0,1fr) minmax(390px,440px);align-items:start}.layout>section{position:sticky;top:8px}.team h3{margin:0 0 8px;padding:10px;border-radius:7px;background:#1e4975;text-align:center}.team:nth-child(2) h3{background:#783b40}.team button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;min-height:44px;background:#293b52}.team button:hover{background:#45617f}.team:nth-child(2) button{background:#44323d}.team:nth-child(2) button:hover{background:#69454d}kbd{font:600 12px system-ui;background:#101827;border:1px solid #718096;border-radius:4px;padding:3px 6px;white-space:nowrap}button:focus-visible,input:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}.shortcutgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center}.shortcutgrid input{width:100%;text-align:center}.video iframe{display:block}.layout h2{margin:0 0 10px}#outcomes button{min-height:42px}details summary{cursor:pointer;font-weight:600;padding:6px 0} @media(max-width:850px){.layout{grid-template-columns:1fr}.layout>section{position:static}} 
@@ -98,7 +98,64 @@ body:not([data-page=reports]) #matchReport{display:none!important}
 .tackleGrid>div:not(.programme-line){grid-column:1/-1;text-align:left;color:#a6c1cc;font-size:12px}
 #outcomes .skipTackle{width:100%;flex-basis:100%;color:var(--mint)}
 #mainSlot{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}#angles.dual>*{min-height:0;align-self:start}#auxSlot{overflow:hidden}#angles video{min-height:0;min-width:0}#mainSlot button{max-width:95%;overflow-wrap:anywhere}
-#auxInfo{font-size:13px;color:#b1ccdf;margin:5px 0}#cameraMode{max-width:100%}#reviewAngle[hidden]{display:none!important}</style><nav><div class="deskNav"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#71e6bf"/><path d="M7 23 12 9 M20 23 25 9 M10 16H22" stroke="#092921" stroke-width="3.3"/><circle cx="23" cy="23" r="2" fill="#092921"/></svg><h1 style="font:inherit;margin:0">Hurling Analysis <small>V0.15.2</small></h1></div><div class="deskLinks"><a href="#match">Match</a><a href="#analysis">Analysis</a><a href="#players">Players</a><a href="#touches" id="navTouches">Touch map</a><a href="#playlists">Playlists</a><a href="#reports">Reports</a><a href="#library">Library</a><a href="#season">Season</a><a id="navSetup" href="#settings">Settings</a></div><button id="expandApp">Full screen</button></div></nav><header id="matchStrip" data-view="match"><div class="row"><input id="url" placeholder="YouTube URL" style="flex:2"><input id="a" value="Mullingar" aria-label="Team one"><input id="b" value="Opposition" aria-label="Team two"><button id="load">Load YouTube</button><button id="localLoad">Open MP4</button><input id="mediaPick" hidden type="file" accept=".mp4,video/mp4"></div><small id="savedAt"></small><p id="status">Choose a YouTube link or MP4. Analysis is saved in this browser.</p></header><main><section id="season" data-view="season" hidden>
+#auxInfo{font-size:13px;color:#b1ccdf;margin:5px 0}#cameraMode{max-width:100%}#reviewAngle[hidden]{display:none!important}#dev{max-width:1320px;margin:auto;padding:18px}
+#dev h2,#dev h3{margin:8px 0 14px}
+#dev .row,.dFilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#dev .row h2{margin-right:auto}
+.dFilters{align-items:end;margin:16px 0}
+#dev label{flex:1;min-width:120px;color:#b1ccda;font-size:13px}
+#dev label :is(input,select){display:block;width:100%;margin-top:5px}
+#dev :is(select,input,textarea){max-width:100%}
+#dev p,#dev small{font-size:13px;color:#b6cdd6;line-height:1.55}
+#dev article,#dCards>div,#dEditor{border:1px solid #2c4955;background:#10232d;border-radius:12px;padding:16px;margin:12px 0;min-width:0;color:#e4f0f3}
+#dEditor{width:min(720px,94vw);margin:auto;max-height:88vh;overflow:auto}
+#dEditor::backdrop{background:#031019cc}
+#dEditor textarea{width:100%;min-height:105px;background:#091921;color:white;padding:10px}
+#dEditor .dLine{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:5px 0;overflow-wrap:anywhere}
+#dEditor .dList{max-height:43vh;overflow:auto;margin:10px 0}
+#dCards,.dColumns{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+.dColumns{grid-template-columns:1fr 1.3fr}
+#dCards strong{display:block;color:var(--mint);font-size:22px;margin-top:8px}
+#dev table{width:100%;min-width:0;font-size:14px}
+#dev :is(td,th){text-align:right;padding:7px;white-space:normal}
+#dev :is(td,th):first-child{text-align:left}
+#dev td button{border:0;color:var(--mint);background:none;padding:2px}
+#dev td button:hover{text-decoration:underline}
+#dBars button{display:block;width:100%;margin-top:8px;text-align:left;background:#0b1b24}
+#dBars b{float:right;color:var(--mint)}
+#dBars i{display:block;background:var(--mint);height:6px;border-radius:5px;margin:7px 0 2px}
+#dBars{max-height:340px;overflow:auto}
+#dPitch svg{width:100%;margin-top:10px}
+#dPitch [tabindex]{cursor:pointer}
+#dLog{overflow:auto}
+#dLog table{min-width:660px}
+#dTrendTitle{display:none}
+#manageRoster,#dEditor .primary{background:var(--mint);color:#08261e}
+@media(max-width:850px){.dColumns{display:block}#dCards{grid-template-columns:1fr 1fr}#dev{padding:9px}}
+@media print{
+body[data-page=development] :is(nav,.devTools,#dev select,#pageNotice,dialog){display:none!important}
+body[data-page=development],body[data-page=development] main,#dev,#dev :is(article,table,td,th,button,div,h2,h3,b,strong,p,small){background:white!important;color:#111!important;border-color:#aaa!important;box-shadow:none!important;font-size:9pt}
+#dev #dHeading{font-size:17pt}#dev h3{font-size:12pt}#dev #dTrendTitle{display:block}
+#dev .dColumns{display:grid;grid-template-columns:1fr 1.2fr}#dev #dCards{grid-template-columns:repeat(4,1fr)}
+#dev,#dev article,#dev #dCards>div,#dev td,#dev th,#dev button{padding:3px;margin:2px}
+#dev #dBars,#dev #dLog{max-height:none;overflow:visible}
+#dLog table{min-width:0}#dev article,#dev tr,#dev #dBars button{break-inside:avoid}
+#dev svg,#dev #dBars i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@media print{html:has(body[data-page=development]){background:white!important;color-scheme:light}#dev #dStats td,#dev #dStats th,#dev #dStats button{padding:1px 3px!important;min-height:0!important;line-height:1.2;margin:0}#dev #dReport article{break-inside:auto}#dev #dLog tr{break-inside:avoid}#dev #dLog th{font-size:8pt}}
+</style><nav><div class="deskNav"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#71e6bf"/><path d="M7 23 12 9 M20 23 25 9 M10 16H22" stroke="#092921" stroke-width="3.3"/><circle cx="23" cy="23" r="2" fill="#092921"/></svg><h1 style="font:inherit;margin:0">Hurling Analysis <small>V0.16.0</small></h1></div><div class="deskLinks"><a href="#match">Match</a><a href="#analysis">Analysis</a><a href="#players">Players</a><a href="#development">Development</a><a href="#touches" id="navTouches">Touch map</a><a href="#playlists">Playlists</a><a href="#reports">Reports</a><a href="#library">Library</a><a href="#season">Season</a><a id="navSetup" href="#settings">Settings</a></div><button id="expandApp">Full screen</button></div></nav><header id="matchStrip" data-view="match"><div class="row"><input id="url" placeholder="YouTube URL" style="flex:2"><input id="a" value="Mullingar" aria-label="Team one"><input id="b" value="Opposition" aria-label="Team two"><button id="load">Load YouTube</button><button id="localLoad">Open MP4</button><input id="mediaPick" hidden type="file" accept=".mp4,video/mp4"></div><small id="savedAt"></small><p id="status">Choose a YouTube link or MP4. Analysis is saved in this browser.</p></header><main><section id="dev" data-view="development" hidden>
+<div class="devTools"><div class="row"><h2>Player development</h2><button id="manageRoster">Permanent squad</button><button id="assignRoster">Match jerseys</button><button id="devPrint">Print / Save PDF</button></div>
+<div class="dFilters"><label>Squad<select id="dTeam"></select></label><label>Player<select id="dPlayer"></select></label><label>Competition<select id="dComp"></select></label><label>From<input type="date" id="dFrom"></label><label>To<input type="date" id="dTo"></label><button id="dClear">Reset dates & competition</button></div>
+<p id="dInfo"></p></div>
+<div id="dReport" hidden>
+<h2 id="dHeading"></h2><p id="dRange"></p><div id="dCards"></div>
+<div class="dColumns"><article><h3>Season totals</h3><div id="dStats"></div></article><div>
+<article><h3>Match trends</h3><select id="dMetric" aria-label="Trend statistic"></select><strong id="dTrendTitle"></strong><div id="dBars"></div></article>
+<article><h3 id="dMapTitle"></h3><div class="row"><select id="dKind" aria-label="Player map"><option value="3">Shots</option><option value="15">Extra touches</option><option value="5">Possessions won</option><option value="6">Possessions lost</option></select><select id="dStyle" aria-label="Player map style"><option>Locations</option><option>Heatmap</option></select></div><div id="dPitch"></div><p id="dLegend"></p></article></div></div>
+<article><h3>Match log</h3><div id="dLog"></div></article>
+<p>Only confirmed jersey assignments count. A listed game does not confirm playing time. Extra touches are recorded separately. Season exclusions apply.</p></div>
+<dialog id="dEditor"></dialog></section>
+<section id="season" data-view="season" hidden>
 <h2>Season dashboard</h2>
 <div class="sf"><label>Team<select id="sTeam"></select></label><label>Opponent<select id="sOpp"></select></label><label>Competition<select id="sComp"></select></label><label>From<input type="date" id="sFrom"></label><label>To<input type="date" id="sTo"></label><label>Period<select id="sHalf"><option value="">Full match</option><option value="1">First half</option><option value="2">Second half</option></select></label><button id="sReset">Reset</button></div>
 <details><summary id="sCount"></summary><div class="row"><button id="sAll">Select all shown</button><button id="sNone">Clear shown</button></div><div id="sGames"></div></details>
@@ -347,7 +404,7 @@ function teamSheet(team){
  let footer=flex(dlg),apply=button('Apply team sheet',()=>{
  let entries=preview();if(!entries)return;
  match.squads??=[{},{}];match.squads[team]??={};
- for(let [n,name] of entries)match.squads[team][n]=name;
+ for(let [n,name] of entries){if(match.squads[team][n]!==name&&match.squadIds?.[team])delete match.squadIds[team][n];match.squads[team][n]=name}
  save();dlg.close();render();status(entries.length+' names applied to '+match.names[team]+'. Other numbers kept.');
  });footer.append(apply,button('Cancel',()=>dlg.close()));
  function preview(){
@@ -374,7 +431,7 @@ function teamSheet(team){
  box.oninput=preview;preview();dlg.showModal();box.focus()
 }
 
-function squadSettings(){let root=$('squadSettings');root.replaceChildren();let bar=flex(root);for(let i of [0,1])bar.append(button('Paste team sheet · '+match.names[i],()=>teamSheet(i)));for(let team of [0,1]){let d=document.createElement('details'),h=document.createElement('summary');h.textContent=match.names[team]+' squad';d.append(h);let grid=document.createElement('div');grid.className='squadgrid';for(let n=1;n<=squadSize(team);n++){let l=document.createElement('label'),input=document.createElement('input');input.placeholder='Player name';input.value=match.squads?.[team]?.[n]||'';input.onchange=()=>{match.squads??=[{},{}];match.squads[team][n]=input.value.trim();save();dashboard()};l.append('#'+n,input);grid.append(l)}d.append(grid);root.append(d)}}
+function squadSettings(){let root=$('squadSettings');root.replaceChildren();let bar=flex(root);for(let i of [0,1])bar.append(button('Paste team sheet · '+match.names[i],()=>teamSheet(i)));for(let team of [0,1]){let d=document.createElement('details'),h=document.createElement('summary');h.textContent=match.names[team]+' squad';d.append(h);let grid=document.createElement('div');grid.className='squadgrid';for(let n=1;n<=squadSize(team);n++){let l=document.createElement('label'),input=document.createElement('input');input.placeholder='Player name';input.value=match.squads?.[team]?.[n]||'';input.onchange=()=>{match.squads??=[{},{}];if(match.squads[team][n]!==input.value.trim()&&match.squadIds?.[team])delete match.squadIds[team][n];match.squads[team][n]=input.value.trim();save();dashboard()};l.append('#'+n,input);grid.append(l)}d.append(grid);root.append(d)}}
 
 let stage='';function attackingRight(team,t){return ((team===0)===match.right)!==(half(t)===2)}
 function ask(text,opts){if(!stage)clearGuide();$('question').textContent=text;$('outcomes').replaceChildren(...opts.map(([label,fn])=>button(label,fn)))}
@@ -1245,12 +1302,144 @@ $('sReset').onclick=()=>{for(let id of ['sTeam','sOpp','sComp','sFrom','sTo','sH
 $('sAll').onclick=()=>{visible.forEach(g=>excluded.delete(g.m.id));filter()};
 $('sNone').onclick=()=>{visible.forEach(g=>excluded.add(g.m.id));filter()};
 $('sTrend').onchange=bars;for(let id of ['sKind','sSide','sStyle'])$(id).onchange=pitchMap;
-return load
+const development=(()=>{
+const key='ha-permanent-squads-1',editor=$('dEditor'),norm=x=>x.trim().replace(/\s+/g,' ').toLowerCase();
+let roster=[],saved=[],records=[],playerId='',team='',editGame='',side=0;
+const labels=['Total points','Goals','Points','Shots','Shot conversion','Possessions won','Possessions lost','Deliveries','Successful deliveries','Delivery success','Tackles','Tackles won','Tackle success','Hooks','Blocks','Extra touches','Frees won','Fouls conceded','Own puck-outs won','Opposition puck-outs won','65m entries','Receptions'];
+labels.forEach((v,i)=>$('dMetric').add(new Option(v,i)));
+function set(id,items,prev){let s=$(id);s.replaceChildren();for(let [id,name] of items)s.add(new Option(name,id));if(items.some(x=>x[0]===prev))s.value=prev;return s.value}
+function members(){return roster.filter(p=>p.team===team).sort((a,b)=>a.name.localeCompare(b.name))}
+function unique(a){return [...new Set(a.filter(Boolean))].sort()}
+function loadDev(){
+ try{roster=JSON.parse(localStorage.getItem(key)||'[]');saved=libraryEntries().games.sort((a,b)=>(date(a)||'9999').localeCompare(date(b)||'9999'))}catch{return $('dInfo').textContent='Unable to read local squad data.'}
+ let teams=unique([...roster.map(p=>p.team),...saved.flatMap(m=>m.names)]);
+ team=set('dTeam',teams.map(t=>[t,t]),team||roster[0]?.team||match.names[0]);
+ playerId=set('dPlayer',members().map(p=>[p.id,p.name]),playerId);
+ set('dComp',[['','All competitions'],...unique(saved.map(comp)).map(t=>[t,t])],val('dComp'));drawDev()
+}
+function start(title){
+ editor.replaceChildren();let top=flex(editor);el(top,'h2',title);top.append(button('Close',()=>editor.close()));if(!editor.open)editor.showModal()
+}
+function commit(next){
+ try{localStorage.setItem(key,JSON.stringify(next));roster=next;return true}catch{alert('Could not save your squad. Check browser storage.');return false}
+}
+function manage(){
+ start('Permanent squad');let name=el(editor,'input');name.placeholder='Team name';name.value=team||match.names[0];name.maxLength=80;name.setAttribute('aria-label','Squad name');
+ el(editor,'p','Add one player per line. Use a distinguishing initial or nickname for players who share a name. Jersey numbers are assigned per match.');
+ let box=el(editor,'textarea');box.placeholder='Aoife Walsh\nNiamh Ryan';box.setAttribute('aria-label','New players');
+ let bar=flex(editor),add=button('Add players',()=>{
+ let t=name.value.trim(),names=box.value.split(/\r?\n/).map(x=>x.replace(/^\s*#?\d{1,2}[.)\-:\s]+/,'').trim()).filter(Boolean);
+ if(!t||!names.length)return alert('Enter a team and at least one player.');
+ let next=roster.slice(),added=[];
+ for(let n of names)if(!next.some(p=>norm(p.team)===norm(t)&&norm(p.name)===norm(n))){let p={id:crypto.randomUUID(),team:roster.find(x=>norm(x.team)===norm(t))?.team||t,name:n};next.push(p);added.push(p)}
+ if(!added.length)return alert('These players are already in the squad.');
+ if(commit(next)){team=added[0].team;playerId=added[0].id;loadDev();manage()}
+ });add.className='primary';bar.append(add);
+ if(team)bar.append(button('Add team-sheet names',()=>{
+ let names=unique(saved.flatMap(m=>m.names.flatMap((t,i)=>t===team?Object.values(m.squads?.[i]||{}):[])).filter(n=>typeof n==='string'&&n.trim()&&!members().some(p=>norm(p.name)===norm(n))));
+ if(!names.length)return alert('No new names found for '+team+'.');name.value=team;box.value=names.join('\n')
+ }));
+ el(editor,'p','Stored in this browser. Back up squads and match files separately. Restore both to retain jersey links.');
+ let input=el(editor,'input');input.type='file';input.accept='.json';input.hidden=true;
+ flex(editor).append(button('Back up squads',()=>download('squads.json',JSON.stringify({squads:roster}),'application/json')),button('Restore squads',()=>input.click()));
+ input.onchange=async()=>{try{let a=JSON.parse(await input.files[0].text()).squads;if(!Array.isArray(a)||!a.every(p=>p&&/^[a-f0-9-]{36}$/.test(p.id)&&['name','team'].every(k=>typeof p[k]==='string'&&p[k].trim())))throw Error();
+ let next=roster.slice();for(let p of a){if(next.some(x=>x.id===p.id))continue;if(next.some(x=>norm(x.team)===norm(p.team)&&norm(x.name)===norm(p.name)))return alert('Name conflict for '+p.name+'. Rename the existing player first.');next.push(p)}
+ if(commit(next)){loadDev();manage()}}catch{alert('Invalid squad backup.')}};
+ el(editor,'h3',(team||'Squad')+' · '+members().length+' players');let list=el(editor,'div');list.className='dList';
+ for(let p of members()){let line=el(list,'div');line.className='dLine';el(line,'span',p.name);line.append(button('Rename',()=>{let n=prompt('Player name',p.name)?.trim();if(!n)return;if(members().some(x=>x.id!==p.id&&norm(x.name)===norm(n)))return alert('Use a unique name.');if(commit(roster.map(x=>x.id===p.id?{...x,name:n}:x))){loadDev();manage()}}))}
+}
+function assign(){
+ if(!members().length)return manage();
+ start('Match jerseys · '+team);
+ if(!saved.length)return el(editor,'p','Load a match first.');
+ let game=el(editor,'select');game.setAttribute('aria-label','Saved game');for(let m of saved)game.add(new Option(stamp(m)+' · '+m.names.join(' v ')+' · '+(m.fileName||m.id),m.id));
+ game.value=[editGame,match.id,saved.find(m=>m.names.includes(team))?.id,saved[0].id].find(id=>saved.some(m=>m.id===id));
+ let sideBox=el(editor,'select');sideBox.setAttribute('aria-label','Match team');el(editor,'p','Review suggested names before saving. Choose a player for each shirt they wore. A blank selection removes the link and leaves the match name intact. Saving updates assigned names in this match only.');
+ let list=el(editor,'div');list.className='dList';let fields=[],m,raw;
+ function fill(){
+ side=+sideBox.value;list.replaceChildren();fields=[];let names=m.squads?.[side]||{},links=m.squadIds?.[side]||{};
+ let nums=[...Object.keys(names),...Object.keys(links),...[...m.events,...(m.touches||[])].flatMap(e=>e.team===side?[e.player,e.passer,e.receiver,e.fouled]:[e.blocker,e.offender])].map(Number).filter(n=>n>0&&n<=99);
+ for(let n=1;n<=Math.max(30,...nums);n++){let line=el(list,'div');line.className='dLine';el(line,'span','#'+n+' · '+(names[n]||'—'));let sel=el(line,'select');sel.setAttribute('aria-label','Jersey '+n);sel.add(new Option('Unlinked',''));for(let p of members())sel.add(new Option(p.name,p.id));
+ let suggested=members().find(p=>names[n]&&norm(p.name)===norm(String(names[n])));sel.value=links[n]||suggested?.id||'';fields.push([n,sel])}
+ list.scrollTop=0
+ }
+ function change(){editGame=game.value;m=saved.find(m=>m.id===editGame);raw=JSON.stringify(m);sideBox.replaceChildren();m.names.forEach((t,i)=>sideBox.add(new Option(t,i)));sideBox.value=String(Math.max(0,m.names.indexOf(team)));fill()}
+ game.onchange=change;sideBox.onchange=fill;change();
+ let saveBtn=button('Save jerseys',()=>{
+ let ids=fields.map(x=>x[1].value).filter(Boolean);if(new Set(ids).size!==ids.length)return alert('A player can only wear one jersey per team in this match.');
+ if(Object.values(m.squadIds?.[1-side]||{}).some(id=>ids.includes(id)))return alert('This player is already linked to the other team.');
+ if(Object.values(m.squadIds?.[side]||{}).some(id=>!members().some(p=>p.id===id))&&!confirm('Replace existing links from another squad?'))return;
+ let k='hurling:'+m.id;if(JSON.stringify(JSON.parse(localStorage.getItem(k)))!==raw)return alert('This match changed. Reopen Match jerseys.');
+ let copy=JSON.parse(raw);copy.squadIds??=[{},{}];copy.squadIds[side]={};copy.squads??=[{},{}];copy.squads[side]??={};
+ for(let [n,sel] of fields)if(sel.value){copy.squadIds[side][n]=sel.value;copy.squads[side][n]=roster.find(p=>p.id===sel.value).name}
+ try{localStorage.setItem(k,JSON.stringify(copy))}catch{return alert('Unable to save jerseys.')}
+ if(match.id===m.id){match.squads=copy.squads;match.squadIds=copy.squadIds;render()}
+ editor.close();loadDev()
+ });saveBtn.className='primary';editor.append(saveBtn)
+}
+$('manageRoster').onclick=manage;$('assignRoster').onclick=assign;
+$('dTeam').onchange=()=>{team=val('dTeam');playerId='';editGame='';loadDev()};$('dPlayer').onchange=()=>{playerId=val('dPlayer');drawDev()};
+for(let id of ['dComp','dFrom','dTo','dMetric','dKind','dStyle'])$(id).onchange=drawDev;
+$('dClear').onclick=()=>{for(let id of ['dComp','dFrom','dTo'])$(id).value='';drawDev()};$('devPrint').onclick=()=>window.print();
+function record(m,i,n){
+ let g=processGame(m),ps=g.events.map(r=>r.p).filter(Boolean),all=m.events,own=all.filter(e=>e.team===i),mine=own.filter(e=>+e.player===n),action=k=>playerVideos({n:String(n)},k,i,all,ps),shots=action('shots'),scores=shots.filter(scored),goals=action('goals'),points=action('points'),del=own.filter(e=>e.action==='Delivery'&&+e.passer===n),good=del.filter(e=>e.outcome==='Successful'),tack=action('tackles'),won=action('won'),touch=(m.touches||[]).filter(e=>e.team===i&&+e.player===n);
+ let blocks=all.filter(e=>e.team!==i&&e.action==='Shot'&&e.outcome==='Blocked'&&+(all.find(x=>e.group&&x.group===e.group&&x.team===i&&tackleWon(x))?.player??e.blocker)===n);
+ let wrap=e=>{let h=m.second!=null&&e.t>=m.second?2:1;return {m,e,h,right:!!m.right!==(h===2)}};
+ let count=(a,v=a.length)=>({n:v,rows:a.map(wrap)}),rate=(a,b)=>({n:a.length,d:b.length,rows:b.map(wrap)});
+ let cells=[count(scores,3*goals.length+points.length),count(goals),count(points),count(shots),rate(scores,shots),count(action('poss')),count(mine.filter(e=>e.action==='Possession Lost')),count(del),count(good),rate(good,del),count(tack),count(won),rate(won,tack),count(mine.filter(e=>e.action==='Hook')),count(blocks.concat(mine.filter(e=>e.action==='Block'&&!blocks.some(b=>b.group&&b.group===e.group)))),count(touch),count(action('frees')),count(action('fouls')),count(action('own')),count(action('opp')),count(action('att')),count(action('rec'))];
+ return {m,i,n,cells,stats:[cells],label:stamp(m)+' · '+m.names[1-i]+' · #'+n}
+}
+function drawDev(){
+ records=[];let p=members().find(p=>p.id===playerId);
+ if(p)for(let m of saved){
+ if(localStorage.getItem('ha-skip:'+m.id)||val('dComp')&&comp(m)!==val('dComp')||val('dFrom')&&date(m)<val('dFrom')||val('dTo')&&(!date(m)||date(m)>val('dTo')))continue;
+ for(let i of [0,1]){let n=Object.keys(m.squadIds?.[i]||{}).find(k=>m.squadIds[i][k]===p.id);if(n){records.push(record(m,i,+n));break}}
+ }
+ $('dReport').hidden=$('devPrint').disabled=!records.length;
+ $('dInfo').textContent=!p?'Start with Permanent squad. Add your players, then use Match jerseys to link them to saved games.':!records.length?'No linked matches in this selection. Use Match jerseys to confirm this player’s number or reset the filters.':'Select a figure or map marker to review video incidents. Match jerseys lets you add another fixture.';
+ if(!records.length)return;
+ $('dHeading').textContent=p.name+' · '+team;$('dRange').textContent=[records.length+' linked games',val('dComp')||'All competitions',val('dFrom')||'Start',val('dTo')||'Latest'].join(' · ');
+ let totals=labels.map((_,k)=>{let cells=records.map(r=>r.cells[k]),sum=f=>cells.reduce((a,x)=>a+x[f],0);return {n:sum('n'),d:cells[0].d==null?null:sum('d'),rows:cells.flatMap(c=>c.rows)}});
+ let cards=$('dCards');cards.replaceChildren();for(let k of [0,4,9,12]){let box=el(cards,'div');el(box,'small',labels[k]);el(box,'strong',fmtCell(totals[k]))}
+ function cell(tr,c,k){let td=tr.insertCell();if(c.rows.length)td.append(button(fmtCell(c),()=>inspect(p.name+' · '+labels[k],c.rows)));else td.textContent=fmtCell(c)}
+ let t=table('dStats',['Statistic','Total']);totals.forEach((c,k)=>{let tr=t.insertRow();tr.insertCell().textContent=labels[k];cell(tr,c,k)});
+ let keys=[0,4,5,6,9,12];t=table('dLog',['Opponent / jersey',...keys.map(k=>labels[k])]);for(let r of records){let tr=t.insertRow();tr.insertCell().textContent=r.label;for(let k of keys)cell(tr,r.cells[k],k)}
+ let k=+val('dMetric'),root=$('dBars');root.replaceChildren();$('dTrendTitle').textContent=labels[k];let max=Math.max(1,...records.map(r=>r.cells[k].n));
+ for(let r of records){let c=r.cells[k],b=button('',()=>inspect(r.label+' · '+labels[k],c.rows));b.disabled=!c.rows.length;el(b,'b',fmtCell(c));b.append(r.label);el(b,'i').style.width=(c.d==null?100*c.n/max:c.d?100*c.n/c.d:0)+'%';root.append(b)}
+ $('dMapTitle').textContent=$('dKind').selectedOptions[0].text+' · combined map';devPitch(records)
+}
+function devPitch(selected){
+
+ let root=$('dPitch'),side=0,k=+val('dKind'),heat=val('dStyle')==='Heatmap';root.replaceChildren();
+ let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');root.append(svg);svg.setAttribute('viewBox','0 0 740 465');
+ function shape(tag,attrs){let n=document.createElementNS(svg.namespaceURI,tag);svg.append(n);for(let key in attrs)n.setAttribute(key,attrs[key]);return n}
+ shape('rect',{x:20,y:20,width:700,height:425,fill:'#144b3c',stroke:'#c5e1d6'});
+ for(let x of [13,20,45,65,70,75,95,120,127])shape('path',{d:'M'+(20+x*5)+' 20v425',stroke:'#a4cabb',opacity:.65});
+ for(let x of [20,720]){let d=x===20?1:-1;for(let [w,h] of [[22.5,35],[65,95],[-10,16]])shape('path',{d:'M'+x+' '+(232.5-h)+'h'+w*d+'v'+2*h+'h'+(-w*d),fill:'none',stroke:'#d7eee3'})}
+ let cells=new Map(),num=0,all=0;
+ for(let g of selected){let i=side?1-g.i:g.i;for(let r of g.stats[side][k].rows){all++;let {e}=r;if(!Number.isFinite(e.x)||!Number.isFinite(e.y))continue;num++;
+ let forward=r.right===(i===0),x=forward?e.x:1-e.x,y=forward?e.y:1-e.y;
+ let u=heat?Math.min(13,Math.floor(x*14)):Math.round(x*700),v=heat?Math.min(8,Math.floor(y*9)):Math.round(y*425),key=u+','+v;
+ if(!cells.has(key))cells.set(key,{u,v,rows:[]});cells.get(key).rows.push(r)
+ }}
+ let peak=Math.max(1,...Array.from(cells.values(),c=>c.rows.length));
+ for(let {u,v,rows} of cells.values()){
+ let e=rows[0].e,color=k===3?(scored(e)?'#65ffbf':'#ff967e'):k===5||k===6?(rows[0].q.winner===rows[0].q.taker?'#65ffbf':'#ff967e'):'#ffda80';
+ let n=heat?shape('rect',{x:21+u*50,y:21+v*425/9,width:48,height:425/9-2,fill:'#ffb03f',opacity:.18+.8*rows.length/peak}):shape('circle',{cx:20+u,cy:20+v,r:6+Math.min(5,rows.length-1),fill:color,stroke:'#09251e'});
+ n.setAttribute('tabindex','0');n.setAttribute('role','button');n.setAttribute('aria-label',rows.length+' events');n.onclick=()=>inspect($('dKind').selectedOptions[0].text,rows);n.onkeydown=e=>{if(e.key==='Enter')n.onclick()}
+ }
+ $('dLegend').textContent='Attacking → · '+num+'/'+all+' located · '+(heat?'Brighter cells show more events. Peak '+peak:k===3?'Mint = score · Coral = miss':k===5||k===6?'Mint = retained by taker · Coral = lost by taker':'Select a marker to review events.')
+}
+return loadDev
+})();
+
+
+load.development=development;document.body.append($('sDialog'));return load
 })();
 
 function displayPage(){
  let page=location.hash.slice(1);
- if(!['match','library','season','analysis','players','reports','touches','playlists','settings'].includes(page))page='match';
+ if(!['match','library','season','development','analysis','players','reports','touches','playlists','settings'].includes(page))page='match';
  if(page!=='match'&&document.body.dataset.page==='match'){if(aux&&!$('align').hidden)aux.pauseVideo();
  if(pending)cancel();
  stopReview(true);haltList();if(ready)player.pauseVideo()
@@ -1261,9 +1450,9 @@ function displayPage(){
  if(a.hash==='#'+page){a.setAttribute('aria-current','page');a.parentElement.scrollLeft=Math.max(0,a.offsetLeft-a.parentElement.offsetLeft-a.parentElement.clientWidth/2+a.clientWidth/2)}
  else a.removeAttribute('aria-current')
  }
- if(page==='season')seasonView();if(page==='library')drawLibrary();if(page==='touches')drawTouchPage();if(page==='players')playerReport();if(page==='reports')matchReport();
+ if(page==='development')seasonView.development();if(page==='season')seasonView();if(page==='library')drawLibrary();if(page==='touches')drawTouchPage();if(page==='players')playerReport();if(page==='reports')matchReport();
  if(page==='settings')$('options').open=true;
- document.title=document.querySelector('.deskLinks [aria-current]').textContent+' · Hurling Analysis V0.15.2';
+ document.title=document.querySelector('.deskLinks [aria-current]').textContent+' · Hurling Analysis V0.16.0';
  window.scrollTo(0,0)
 }
 document.querySelector('.deskLinks').addEventListener('click',e=>{
