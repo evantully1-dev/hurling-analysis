@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hurling Analysis v0130</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hurling Analysis v0141</title><style>
 *{box-sizing:border-box}body{margin:0;background:#111827;color:#e5e7eb;font:15px system-ui}header,main{padding:16px;max-width:1500px;margin:auto}h1{margin:0 0 12px}button,input,select{font:inherit;border:1px solid #475569;border-radius:6px;padding:9px;background:#243247;color:white}button{cursor:pointer}button:hover{background:#405575}button:disabled{opacity:.5}input{min-width:0}section{background:#1b2637;padding:14px;border-radius:10px;margin-bottom:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.layout{display:grid;grid-template-columns:1fr 340px;gap:12px}.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}.team button{width:100%;margin:3px 0}.team h3{overflow-wrap:anywhere}.video{aspect-ratio:16/9;background:#080b10}.video iframe{width:100%;height:100%}#pitch{width:100%;cursor:crosshair;touch-action:manipulation}dialog{background:#1b2637;color:white;border:1px solid #64748b;border-radius:12px;width:min(720px,95vw)}dialog::backdrop{background:#0009}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #475569}small{color:#aab8ca}#status{color:#fbbf24} .scroll{overflow:auto} @media(max-width:850px){.layout{grid-template-columns:1fr}}
 .scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.scoreteam{background:#101827;border:1px solid #475569;border-radius:8px;padding:10px;text-align:center;overflow-wrap:anywhere}.scoreteam strong{display:block;font-size:26px;font-variant-numeric:tabular-nums}.scoreteam small{display:block}
 header{padding-bottom:0}main{padding-top:8px}.layout{grid-template-columns:minmax(0,1fr) minmax(390px,440px);align-items:start}.layout>section{position:sticky;top:8px}.team h3{margin:0 0 8px;padding:10px;border-radius:7px;background:#1e4975;text-align:center}.team:nth-child(2) h3{background:#783b40}.team button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;min-height:44px;background:#293b52}.team button:hover{background:#45617f}.team:nth-child(2) button{background:#44323d}.team:nth-child(2) button:hover{background:#69454d}kbd{font:600 12px system-ui;background:#101827;border:1px solid #718096;border-radius:4px;padding:3px 6px;white-space:nowrap}button:focus-visible,input:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}.shortcutgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center}.shortcutgrid input{width:100%;text-align:center}.video iframe{display:block}.layout h2{margin:0 0 10px}#outcomes button{min-height:42px}details summary{cursor:pointer;font-weight:600;padding:6px 0} @media(max-width:850px){.layout{grid-template-columns:1fr}.layout>section{position:static}} 
@@ -37,7 +37,56 @@ body:not([data-page=reports]) #matchReport{display:none!important}
 .paper{break-after:page;font-size:10pt}.paper:last-child,.paper:not(:has(~ .paper:not([hidden]))){break-after:auto}.paper h2{font-size:20pt;margin:9px 0}.paper h3{margin:10px 0 4px;font-size:11pt}.paper td,.paper th{padding:3.6px 6px;font-size:9.5pt}.paperTop{padding-bottom:7px}.paperPair svg{max-height:56mm}.paper p{font-size:9pt}.paper .coachBox p{font-size:10pt}.paper .coachBox{min-height:50mm}.paperScore div{padding:8px}
 }
 @media print{html:has(body[data-page=reports]){color-scheme:light!important;background:white!important}.paperTop span{text-align:right}.paper .paperBlock{break-inside:avoid}.paperScore strong{white-space:nowrap}}
-#library{max-width:1180px;margin:auto;padding:clamp(12px,3vw,32px)}#library p{color:#aac2c6;font-size:14px}#library details{margin:18px 0}#library summary,#gameList small{color:var(--mint)}#library .row{display:flex;gap:8px;flex-wrap:wrap}#gameSearch{flex:1 1 270px;min-width:0}#gameList,#newGame{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,328px),1fr));gap:14px;margin-top:12px}#gameList article{border:1px solid #305054;border-radius:14px;padding:18px;background:#10272d;overflow-wrap:anywhere}#gameList small{display:block;margin-bottom:14px}#gameList article .row{margin-top:14px}.gameScore{display:flex;justify-content:space-between;font-size:19px;gap:12px;margin:6px 0}.gameScore b{white-space:nowrap;font-variant-numeric:tabular-nums}#gameList button:first-child,#newGame button{background:var(--mint);color:#08261e}#newGame input{min-width:0}</style><nav><div class="deskNav"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#71e6bf"/><path d="M7 23 12 9 M20 23 25 9 M10 16H22" stroke="#092921" stroke-width="3.3"/><circle cx="23" cy="23" r="2" fill="#092921"/></svg><h1 style="font:inherit;margin:0">Hurling Analysis <small>V0.13.0</small></h1></div><div class="deskLinks"><a href="#match">Match</a><a href="#analysis">Analysis</a><a href="#players">Players</a><a href="#reports">Reports</a><a href="#touches" id="navTouches">Touch map</a><a href="#playlists">Playlists</a><a href="#library">Library</a><a id="navSetup" href="#settings">Settings</a></div><button id="expandApp">Full screen</button></div></nav><header id="matchStrip" data-view="match"><div class="row"><input id="url" placeholder="YouTube URL" style="flex:2"><input id="a" value="Mullingar" aria-label="Team one"><input id="b" value="Opposition" aria-label="Team two"><button id="load">Load / reopen match</button></div><small id="savedAt"></small><p id="status">Enter a YouTube match link. Analysis is saved in this browser.</p></header><main><section id="library" data-view="library" hidden>
+#library{max-width:1180px;margin:auto;padding:clamp(12px,3vw,32px)}#library p{color:#aac2c6;font-size:14px}#library details{margin:18px 0}#library summary,#gameList small{color:var(--mint)}#library .row{display:flex;gap:8px;flex-wrap:wrap}#gameSearch{flex:1 1 270px;min-width:0}#gameList,#newGame{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,328px),1fr));gap:14px;margin-top:12px}#gameList article{border:1px solid #305054;border-radius:14px;padding:18px;background:#10272d;overflow-wrap:anywhere}#gameList small{display:block;margin-bottom:14px}#gameList article .row{margin-top:14px}.gameScore{display:flex;justify-content:space-between;font-size:19px;gap:12px;margin:6px 0}.gameScore b{white-space:nowrap;font-variant-numeric:tabular-nums}#gameList button:first-child,#newGame button{background:var(--mint);color:#08261e}#newGame input{min-width:0}#season{max-width:1390px;margin:auto;padding:clamp(10px,2vw,26px);--sky:#89cfff}
+#season article,#sTotals>div,#season details,#sDialog{background:#10232d;border:1px solid #29444f;border-radius:14px;padding:16px;margin:12px 0;color:#edf7f6;min-width:0}
+#season p,#season label,#season small{font-size:13px;color:#b1c9d0}
+#season h3{margin:4px 0 10px}
+#season .sf{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+#season .sf label{flex:1;min-width:140px}
+#season label :is(select,input:not([type=checkbox])){display:block;width:100%;margin-top:5px}
+#season select{max-width:100%}
+#season summary,#sTotals b{color:var(--mint)}
+#sGames,#sTotals,.sColumns{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+#sGames{margin-top:12px;max-height:270px;overflow:auto}
+#sGames input{width:auto;margin-right:8px}
+#sTotals{grid-template-columns:repeat(4,1fr)}
+#sTotals b{display:block;font-size:clamp(19px,2vw,30px);margin-top:6px}
+.sColumns{grid-template-columns:1fr 1.15fr}
+#season table{width:100%;min-width:0;font-size:14px}
+#season :is(td,th){text-align:right;padding:8px 4px;white-space:normal}
+#season :is(td,th):first-child{text-align:left}
+#season td button{border:0;background:none;color:var(--mint);padding:3px;font:inherit}
+#season td:last-child button{color:var(--sky)}
+#season td button:hover{text-decoration:underline}
+#sStats,#sCompare,#sResults{overflow:auto}
+#sCompare table{min-width:570px}
+#sBars{max-height:300px;overflow:auto}
+#sBars button{width:100%;text-align:left;margin-bottom:6px;background:#0b1c24}
+#sBars span{display:grid;grid-template-columns:1fr 114px;align-items:center;text-align:right;margin:4px 0}
+#sBars i{height:8px;border-radius:4px}
+#sPitch svg{width:100%;display:block;margin-top:12px}
+#sPitch [tabindex]{cursor:pointer}
+#sPitch [tabindex]:hover{stroke:white;stroke-width:3}
+#sDialog{margin:auto;width:min(620px,95vw);max-height:80vh}
+#sDialog::backdrop{background:#030e18b8}
+#sEvents button{display:block;width:100%;text-align:left;margin:6px 0;white-space:normal}
+@media(max-width:940px){.sColumns{display:block}#sTotals{grid-template-columns:1fr 1fr;gap:6px}#sTotals>div{margin:3px 0}#season article{padding:9px}#season table{font-size:12px}}
+</style><nav><div class="deskNav"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#71e6bf"/><path d="M7 23 12 9 M20 23 25 9 M10 16H22" stroke="#092921" stroke-width="3.3"/><circle cx="23" cy="23" r="2" fill="#092921"/></svg><h1 style="font:inherit;margin:0">Hurling Analysis <small>V0.14.1</small></h1></div><div class="deskLinks"><a href="#match">Match</a><a href="#analysis">Analysis</a><a href="#players">Players</a><a href="#touches" id="navTouches">Touch map</a><a href="#playlists">Playlists</a><a href="#reports">Reports</a><a href="#library">Library</a><a href="#season">Season</a><a id="navSetup" href="#settings">Settings</a></div><button id="expandApp">Full screen</button></div></nav><header id="matchStrip" data-view="match"><div class="row"><input id="url" placeholder="YouTube URL" style="flex:2"><input id="a" value="Mullingar" aria-label="Team one"><input id="b" value="Opposition" aria-label="Team two"><button id="load">Load / reopen match</button></div><small id="savedAt"></small><p id="status">Enter a YouTube match link. Analysis is saved in this browser.</p></header><main><section id="season" data-view="season" hidden>
+<h2>Season dashboard</h2>
+<div class="sf"><label>Team<select id="sTeam"></select></label><label>Opponent<select id="sOpp"></select></label><label>Competition<select id="sComp"></select></label><label>From<input type="date" id="sFrom"></label><label>To<input type="date" id="sTo"></label><label>Period<select id="sHalf"><option value="">Full match</option><option value="1">First half</option><option value="2">Second half</option></select></label><button id="sReset">Reset</button></div>
+<details><summary id="sCount"></summary><div class="row"><button id="sAll">Select all shown</button><button id="sNone">Clear shown</button></div><div id="sGames"></div></details>
+<p id="sNote"></p>
+<div id="sBody" hidden>
+<div id="sTotals"></div>
+<div class="sColumns"><article><h3>Team comparison</h3><p>Select a value to see the events behind it.</p><div id="sStats"></div></article>
+<div><article><div class="sf"><h3>Match trends</h3><select id="sTrend" aria-label="Trend metric"></select></div><p>Mint shows your team. Blue shows the opposition.</p><div id="sBars"></div></article>
+<article><h3>Combined pitch map</h3><div class="sf"><select id="sKind" aria-label="Map metric"></select><select id="sSide" aria-label="Map team"><option value="0">Your team</option><option value="1">Opposition</option></select><select id="sStyle" aria-label="Map type"><option>Locations</option><option>Heatmap</option></select></div><div id="sPitch"></div><p id="sLegend"></p></article></div></div>
+<article><h3>Half comparison</h3><div id="sCompare"></div></article>
+<article><h3>Results and reports</h3><div id="sResults"></div></article>
+</div>
+<dialog id="sDialog"><button style="float:right" onclick="this.parentNode.close()">Close</button><h3 id="sTitle"></h3><div id="sEvents"></div></dialog>
+</section>
+<section id="library" data-view="library" hidden>
 <h2>Match Library</h2>
 <p>Games save automatically in this browser on this device. Back up regularly and before clearing browser data. Each video has one saved match.</p>
 <div class="row"><button id="allGames">Back up all games</button><button onclick="document.getElementById('gameImport').click()">Import backup</button><input id="gameImport" type="file" accept=".json" hidden></div>
@@ -850,7 +899,25 @@ function drawLibrary(){
  }
  makeNode(card,'p',m.events.length+' events · '+(m.clips||[]).length+' clips · '+(m.touches||[]).length+' touches');
  makeNode(card,'small',m.id+(recent(m)?' · Saved '+new Date(recent(m)).toLocaleString('en-IE'):''));
- let bar=flex(card);bar.append(button('Open match',()=>libraryOpen(m.id)),button('Report',()=>libraryOpen(m.id,'reports')),button('Backup',()=>download(m.id+'.json',JSON.stringify(m),'application/json')))
+ let bar=flex(card);bar.append(button('Open match',()=>libraryOpen(m.id)),button('Report',()=>libraryOpen(m.id,'reports')),button('Backup',()=>download(m.id+'.json',JSON.stringify(m),'application/json')));
+ let skip='ha-skip:'+m.id,off=!!localStorage.getItem(skip);
+ let controls=flex(card);controls.style.marginTop='10px';
+ let toggle=button(off?'Include in Season':'Exclude from Season',()=>{
+ try{if(off)localStorage.removeItem(skip);else localStorage.setItem(skip,'1');drawLibrary()}catch{alert('Could not update Season preferences.')}
+ });
+ let del=button('Delete match',()=>{
+ let key='hurling:'+m.id;
+ try{
+ if(JSON.stringify(JSON.parse(localStorage.getItem(key)))!==JSON.stringify(m)){drawLibrary();return alert('The saved match changed. Review it before deleting.')}
+ if(!confirm('Permanently delete '+m.names.join(' v ')+' · '+(r.date||'Undated')+' ('+m.id+')? This removes all local tags, clips, team sheets and notes for this game. There is no undo. The YouTube video and downloaded backups are unaffected.'))return;
+ localStorage.removeItem(key);localStorage.removeItem('ha-mod:'+m.id);localStorage.removeItem(skip);
+ if(match.id===m.id){match.id='';location.reload();return}
+ drawLibrary()
+ }catch{alert('Could not complete deletion. Check browser storage.')}
+ });
+ del.style.color='#ff9d99';del.style.borderColor='#88484c';controls.append(toggle,del);
+ if(off)makeNode(card,'small','Excluded from Season on this device');
+
  }
 }
 $('gameSearch').oninput=$('gameSort').onchange=drawLibrary;
@@ -876,11 +943,128 @@ $('newGame').onsubmit=e=>{
  }catch{return alert('Could not save this game. Check available browser storage.')}
  f.reset();f.parentElement.open=false;$('gameSearch').value='';libraryOpen(id)
 };
-window.addEventListener('storage',()=>{if(document.body.dataset.page==='library')drawLibrary()});
+window.addEventListener('storage',e=>{
+ if(e.key==='hurling:'+match.id&&e.newValue===null&&localStorage.getItem(e.key)===null){match.id='';location.reload();return}
+ if(document.body.dataset.page==='library')drawLibrary();
+ if(document.body.dataset.page==='season'&&(e.key?.startsWith('ha-skip:')||e.key?.startsWith('hurling:')))seasonView()
+});
+
+const seasonView=(()=>{
+const el=makeNode,val=id=>$(id).value,excluded=new Set(),date=m=>m.report?.date||'',stamp=m=>date(m).split('-').reverse().join('/')||'Undated',comp=m=>m.report?.competition||'';
+let games=[],selected=[],visible=[];
+const metrics=['Total points','Goals','Points','Shots','Shot conversion','Own puck-outs retained','Opposition puck-outs won','Possessions won','Possessions lost','Turnovers won','Attack entries','Possession to attack','Attack to shot','Possession to score','Tackles won','Hooks','Blocks','Frees won','Fouls conceded'];
+const kinds=[3,7,8,5,6,10],labels=['Shots','Possessions won','Possessions lost','Own puck-outs','Opposition puck-outs','Attack entries'];
+metrics.forEach((v,i)=>$('sTrend').add(new Option(v,i)));labels.forEach((v,i)=>$('sKind').add(new Option(v,kinds[i])));
+function processGame(match){
+function half(t){return match.second!=null&&t>=match.second?2:1}
+function attackingRight(team,t){return ((team===0)===match.right)!==(half(t)===2)}
+function legacyPOZone(e){if(!Number.isFinite(e.x))return 'Unclassified';let taker=e.action==='Own PO Won'?e.team:1-e.team;let d=140*(attackingRight(taker,e.t)?e.x:1-e.x);return d<21?'Unclassified':d<40?'B':d<70?'M':'F'}
+function po(e){if(e.action==='Own PO Won')return {taker:e.team,winner:e.team,zone:e.poZone||legacyPOZone(e),method:e.poMethod};if(e.action==='Opp PO Won')return {taker:1-e.team,winner:e.team,zone:e.poZone||legacyPOZone(e),method:e.poMethod};if(e.action==='Puck-out'&&[0,1].includes(e.winner))return {taker:e.team,winner:e.winner,zone:Number.isFinite(e.x)?(140*(attackingRight(e.team,e.t)?e.x:1-e.x)<21?'Unclassified':140*(attackingRight(e.team,e.t)?e.x:1-e.x)<40?'B':140*(attackingRight(e.team,e.t)?e.x:1-e.x)<70?'M':'F'):({'Back third':'B','Middle third':'M','Forward third':'F'}[e.zone]||'Unclassified')};return null}
+function insideAttack(e,team,limit=65){return Number.isFinite(e.x)&&Number.isFinite(e.y)&&(attackingRight(team,e.t)?1-e.x:e.x)*140<=limit+1e-9}
+function possessions(){let all=[],current=null;function start(team,source,e){current={team,source,events:[],attack:false,shots:[],t:e.t};all.push(current)}for(let e of [...match.events].sort((a,b)=>a.t-b.t)){if(current&&half(current.t)!==half(e.t))current=null;if(e.action==='Possession Lost'){if(current?.team===e.team){current.events.push(e);current=null;}continue;}if(po(e)){let p=po(e);start(p.winner,p.winner===p.taker?'Own puck-out':'Opposition puck-out',e)}else if(e.action==='Puck-out'){current=null;continue}else if(e.action==='Possession won'||e.action==='Free won'||e.action==='Restart Won'||e.action==='Tackle Won'){if(!current||current.team!==e.team||!['Free won','Sideline won','Endline restart won'].includes(e.action==='Free won'?'Free won':e.outcome))start(e.team,['65 Won','Throw-in','Free won','Sideline won','Endline restart won'].includes(e.outcome)?e.outcome:e.action==='Free won'?'Free won':'Turnover',e)}else if(!current||current.team!==e.team){continue}if(!current)continue;current.events.push(e);if(!current.attack&&current.team===e.team&&(current.events.length===1||['Possession won','Free won','Restart Won','Tackle Won'].includes(e.action))&&insideAttack(e,current.team)){current.attack=true;current.autoAttack=true;current.attackEvent=e;}if((e.action==='Attack started'||(e.action==='Ran Attack'&&insideAttack(e,e.team)))&&!current.attack){current.attack=true;current.attackEvent=e;}if(e.action==='Delivery'){if(e.outcome==='Successful'&&insideAttack(e,e.team)&&!current.attack){current.attack=true;current.attackEvent=e;}if(e.outcome!=='Successful')current=null;}if(e.action==='Shot'){current.shots.push({...e,afterAttack:current.attack});if(['Point','Goal','Wide','Saved','Blocked','Short','65 Won'].includes(e.outcome))current=null}}return all}
+let events=match.events.map(e=>({m:match,e,h:half(e.t),q:po(e),right:attackingRight(0,e.t)})),lookup=new Map(events.map(r=>[r.e,r]));
+for(let p of possessions()){let r=lookup.get(p.events[0]);if(r){r.p=p;r.entry=lookup.get(p.attackEvent)}}
+return {m:match,events}
+}
+function options(id,values,label){
+ let prev=val(id),s=$(id);s.replaceChildren(new Option(label,''));
+ for(let v of [...new Set(values.filter(Boolean))].sort())s.add(new Option(v,v));
+ if(values.includes(prev))s.value=prev
+}
+function load(){
+ let data;try{data=libraryEntries()}catch(e){$('sNote').textContent=e.message;$('sBody').hidden=true;return}
+ games=data.games.filter(m=>m.events.length&&!localStorage.getItem('ha-skip:'+m.id)).sort((a,b)=>(date(a)||'9999').localeCompare(date(b)||'9999')).map(processGame);
+ options('sTeam',games.flatMap(g=>g.m.names),'First team in each game');
+ options('sComp',games.map(g=>comp(g.m)),'All competitions');
+ $('sNote').textContent='Only games with events are included. Manage exclusions in Library. Results use tagged scores, including unfinished games. Undated games appear last.'+(data.bad?' Unreadable saves skipped: '+data.bad:'');
+ filter()
+}
+function filter(){
+ let team=val('sTeam'),pool=games.filter(g=>!team||g.m.names.includes(team));
+ for(let g of pool)g.i=team?g.m.names.indexOf(team):0;
+ options('sOpp',pool.map(g=>g.m.names[1-g.i]),'All opponents');
+ visible=pool.filter(({m,i})=>(!val('sOpp')||m.names[1-i]===val('sOpp'))&&(!val('sComp')||comp(m)===val('sComp'))&&(!val('sFrom')||date(m)>=val('sFrom'))&&(!val('sTo')||date(m)&&date(m)<=val('sTo')));
+ let root=$('sGames');root.replaceChildren();
+ for(let {m} of visible){let l=el(root,'label'),c=el(l,'input');c.type='checkbox';c.checked=!excluded.has(m.id);c.onchange=()=>{if(c.checked)excluded.delete(m.id);else excluded.add(m.id);draw()};l.append(stamp(m)+' · '+m.names.join(' v ')+' · '+comp(m)+' · '+m.events.length+' events')}
+ draw()
+}
+function stats(g,side,h){
+ let i=side?1-g.i:g.i,all=g.events.filter(r=>!h||r.h===h),own=all.filter(r=>r.e.team===i),action=a=>own.filter(r=>r.e.action===a),shots=action('Shot'),scores=shots.filter(r=>scored(r.e)),goals=scores.filter(r=>r.e.outcome==='Goal'),points=scores.filter(r=>r.e.outcome==='Point'),ps=all.filter(r=>r.p?.team===i),att=ps.filter(r=>r.p.attack),f=all.filter(r=>r.e.action==='Free won'||r.e.outcome==='Free won'),blocks=all.filter(r=>r.e.team!==i&&r.e.action==='Shot'&&r.e.outcome==='Blocked');
+ let count=(rows,n=rows.length)=>({rows,n}),rate=(rows,test)=>({rows,n:rows.filter(test).length,d:rows.length}),puck=t=>rate(all.filter(r=>r.q?.taker===t),r=>r.q.winner===i);
+ let tackles=own.filter(r=>tackleWon(r.e)),attempts=own.filter(r=>['Tackle','Hook','Block'].includes(r.e.action)).concat(tackles.filter(r=>!blocks.some(b=>b.e.group&&b.e.group===r.e.group)),blocks);
+ return [count(scores,goals.length*3+points.length),count(goals),count(points),count(shots),rate(shots,r=>scored(r.e)),puck(i),puck(1-i),count(ps),count(action('Possession Lost')),count(ps.filter(r=>r.p.source==='Turnover')),count(att.map(r=>r.entry||r)),rate(ps,r=>r.p.attack),rate(att,r=>r.p.shots.some(s=>s.afterAttack)),rate(ps,r=>r.p.shots.some(scored)),{rows:attempts,n:tackles.length,d:attempts.length},count(action('Hook')),count(blocks.concat(action('Block').filter(r=>!blocks.some(b=>b.e.group&&b.e.group===r.e.group)))),count(f.filter(r=>r.e.team===i)),count(f.filter(r=>r.e.team!==i))]
+}
+function sum(list){return metrics.map((_,k)=>{let cells=list.map(x=>x[k]),total=key=>cells.reduce((a,c)=>a+c[key],0);return {n:total('n'),d:cells[0].d==null?null:total('d'),rows:cells.flatMap(c=>c.rows)}})}
+const fmtCell=c=>c.d==null?String(c.n):rateText(c.n,c.d),score=a=>a[1].n+'–'+String(a[2].n).padStart(2,'0'),pair=(g,h)=>[0,1].map(i=>stats(g,i,h)),total=h=>[0,1].map(i=>sum(selected.map(g=>stats(g,i,h))));
+function inspect(title,rows){
+ $('sTitle').textContent=title+' · '+rows.length+' events';let root=$('sEvents');root.replaceChildren();
+ for(let {m,e,h} of rows){
+ let name=stamp(m)+' · '+m.names.join(' v ')+' · H'+h+' · '+fmt(e.t)+' · '+m.names[e.team]+' · '+e.action+' '+(e.outcome||'')+(e.player?' #'+e.player:'');
+ root.append(button(name,()=>{if(!api)return alert('YouTube is still loading.');$('sDialog').close();libraryOpen(m.id);if(match.id!==m.id)return;
+ let tries=0,timer=setInterval(()=>{if(match.id!==m.id||document.body.dataset.page!=='match'||++tries>80){clearInterval(timer);return}if(ready&&(!player.getVideoData||player.getVideoData().video_id===m.id)){clearInterval(timer);player.seekTo(Math.max(0,e.t-5),true);player.playVideo()}else if(tries===80)status('Video unavailable. Check playback permissions.')},150)
+ }))
+ }
+ $('sDialog').showModal()
+}
+function table(id,heads){
+ let root=$(id);root.replaceChildren();let t=el(root,'table'),tr=t.insertRow();heads.forEach(h=>el(tr,'th',h));return t
+}
+function compare(id,heads,arrays){
+ let t=table(id,['Metric',...heads]);metrics.forEach((name,k)=>{let tr=t.insertRow();tr.insertCell().textContent=name;arrays.forEach((a,i)=>{let c=a[k],td=tr.insertCell();if(c.rows.length)td.append(button(fmtCell(c),()=>inspect(heads[i]+' · '+name+' · '+fmtCell(c),c.rows)));else td.textContent=fmtCell(c)})})
+}
+function draw(){
+ let h=+val('sHalf');selected=visible.filter(g=>!excluded.has(g.m.id)&&g.events.some(r=>!h||r.h===h));
+ $('sCount').textContent=selected.length+' of '+visible.length+' matches included · Choose games'+(h?' with events in this half':'');
+ $('sBody').hidden=!selected.length;if(!selected.length){$('sCount').textContent+=' · No data for this selection';return}
+ let teams=total(h),[a,b]=teams,n=selected.length,record=[0,0,0],root=$('sTotals');root.replaceChildren();
+ let t=table('sResults',['Date','Match','Score','Margin','']);
+ for(let g of selected){let {m,i}=g,[x,y]=g.stats=pair(g,h),diff=x[0].n-y[0].n;record[1-Math.sign(diff)]++;
+ let tr=t.insertRow();for(let text of [stamp(m),[m.names[i],m.names[1-i]].join(' v '),score(x)+' / '+score(y),(diff>0?'+':'')+diff])tr.insertCell().textContent=text;
+ tr.insertCell().append(button('Report',()=>libraryOpen(m.id,'reports')))}
+ function card(title,v){let d=el(root,'div');el(d,'small',title);el(d,'b',v)}
+ let avg=x=>(x/n).toFixed(1),diff=a[0].n-b[0].n;
+ card(h?'Half results · W / D / L':'Results · W / D / L',record.join(' / '));card('Avg points for / against',avg(a[0].n)+' / '+avg(b[0].n));card('Average margin',(diff>0?'+':'')+avg(diff));card('Shot conversion',fmtCell(a[4]));
+ compare('sStats',[val('sTeam')||'Your team','Opposition'],teams);let first=total(1),second=total(2);
+ compare('sCompare',['Team H1','Team H2','Opp. H1','Opp. H2'],[first[0],second[0],first[1],second[1]]);
+ bars();pitchMap()
+}
+function bars(){
+ let root=$('sBars'),k=+val('sTrend');root.replaceChildren();let max=Math.max(1,...selected.flatMap(g=>g.stats.map(a=>a[k].n)));
+ for(let {m,i,stats:a} of selected){let label=stamp(m)+' · '+m.names[1-i],b=button(label,()=>inspect(label+' · '+metrics[k],[...new Set(a.flatMap(x=>x[k].rows))]));root.append(b);
+ a.forEach((arr,j)=>{let c=arr[k],line=el(b,'span'),bar=el(line,'i');bar.style.background=j?'var(--sky)':'var(--mint)';bar.style.width=(c.d==null?100*c.n/max:c.d?100*c.n/c.d:0)+'%';line.append(fmtCell(c))})}
+}
+function pitchMap(){
+ let root=$('sPitch'),side=+val('sSide'),k=+val('sKind'),heat=val('sStyle')==='Heatmap';root.replaceChildren();
+ let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');root.append(svg);svg.setAttribute('viewBox','0 0 740 465');
+ function shape(tag,attrs){let n=document.createElementNS(svg.namespaceURI,tag);svg.append(n);for(let key in attrs)n.setAttribute(key,attrs[key]);return n}
+ shape('rect',{x:20,y:20,width:700,height:425,fill:'#144b3c',stroke:'#c5e1d6'});
+ for(let x of [13,20,45,65,70,75,95,120,127])shape('path',{d:'M'+(20+x*5)+' 20v425',stroke:'#a4cabb',opacity:.65});
+ for(let x of [20,720]){let d=x===20?1:-1;for(let [w,h] of [[22.5,35],[65,95],[-10,16]])shape('path',{d:'M'+x+' '+(232.5-h)+'h'+w*d+'v'+2*h+'h'+(-w*d),fill:'none',stroke:'#d7eee3'})}
+ let cells=new Map(),num=0,all=0;
+ for(let g of selected){let i=side?1-g.i:g.i;for(let r of g.stats[side][k].rows){all++;let {e}=r;if(!Number.isFinite(e.x)||!Number.isFinite(e.y))continue;num++;
+ let forward=r.right===(i===0),x=forward?e.x:1-e.x,y=forward?e.y:1-e.y;
+ let u=heat?Math.min(13,Math.floor(x*14)):Math.round(x*700),v=heat?Math.min(8,Math.floor(y*9)):Math.round(y*425),key=u+','+v;
+ if(!cells.has(key))cells.set(key,{u,v,rows:[]});cells.get(key).rows.push(r)
+ }}
+ let peak=Math.max(1,...Array.from(cells.values(),c=>c.rows.length));
+ for(let {u,v,rows} of cells.values()){
+ let e=rows[0].e,color=k===3?(scored(e)?'#65ffbf':'#ff967e'):k===5||k===6?(rows[0].q.winner===rows[0].q.taker?'#65ffbf':'#ff967e'):'#ffda80';
+ let n=heat?shape('rect',{x:21+u*50,y:21+v*425/9,width:48,height:425/9-2,fill:'#ffb03f',opacity:.18+.8*rows.length/peak}):shape('circle',{cx:20+u,cy:20+v,r:6+Math.min(5,rows.length-1),fill:color,stroke:'#09251e'});
+ n.setAttribute('tabindex','0');n.setAttribute('role','button');n.setAttribute('aria-label',rows.length+' events');n.onclick=()=>inspect($('sKind').selectedOptions[0].text,rows);n.onkeydown=e=>{if(e.key==='Enter')n.onclick()}
+ }
+ $('sLegend').textContent='Attacking → · '+num+'/'+all+' located · '+(heat?'Brighter cells show more events. Peak '+peak:k===3?'Mint = score · Coral = miss':k===5||k===6?'Mint = retained by taker · Coral = lost by taker':'Select a marker to review events.')
+}
+for(let id of ['sTeam','sOpp','sComp','sFrom','sTo','sHalf'])$(id).onchange=filter;
+$('sReset').onclick=()=>{for(let id of ['sTeam','sOpp','sComp','sFrom','sTo','sHalf'])$(id).value='';excluded.clear();filter()};
+$('sAll').onclick=()=>{visible.forEach(g=>excluded.delete(g.m.id));filter()};
+$('sNone').onclick=()=>{visible.forEach(g=>excluded.add(g.m.id));filter()};
+$('sTrend').onchange=bars;for(let id of ['sKind','sSide','sStyle'])$(id).onchange=pitchMap;
+return load
+})();
 
 function displayPage(){
  let page=location.hash.slice(1);
- if(!['match','library','analysis','players','reports','touches','playlists','settings'].includes(page))page='match';
+ if(!['match','library','season','analysis','players','reports','touches','playlists','settings'].includes(page))page='match';
  if(page!=='match'&&document.body.dataset.page==='match'){
  if(pending)cancel();
  stopReview(true);haltList();if(ready)player.pauseVideo()
@@ -891,9 +1075,9 @@ function displayPage(){
  if(a.hash==='#'+page){a.setAttribute('aria-current','page');a.parentElement.scrollLeft=Math.max(0,a.offsetLeft-a.parentElement.offsetLeft-a.parentElement.clientWidth/2+a.clientWidth/2)}
  else a.removeAttribute('aria-current')
  }
- if(page==='library')drawLibrary();if(page==='touches')drawTouchPage();if(page==='players')playerReport();if(page==='reports')matchReport();
+ if(page==='season')seasonView();if(page==='library')drawLibrary();if(page==='touches')drawTouchPage();if(page==='players')playerReport();if(page==='reports')matchReport();
  if(page==='settings')$('options').open=true;
- document.title=document.querySelector('.deskLinks [aria-current]').textContent+' · Hurling Analysis V0.13.0';
+ document.title=document.querySelector('.deskLinks [aria-current]').textContent+' · Hurling Analysis V0.14.1';
  window.scrollTo(0,0)
 }
 document.querySelector('.deskLinks').addEventListener('click',e=>{
